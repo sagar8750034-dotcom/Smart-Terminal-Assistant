@@ -8,12 +8,16 @@ def get_response(user_input, context=None):
     if context is None:
         context = {}
 
-    message = user_input.lower().strip()
+    message = " ".join(user_input.lower().strip().split())
 
     if not message:
         if context.get("awaiting_order_id"):
             return "Order ID cannot be empty. Please enter your order ID."
         return "Please Enter Something."
+
+    if message in ["bye", "goodbye", "exit", "quit"]:
+        context["awaiting_order_id"] = False
+        return "Goodbye! Have a great day."
 
     if context.get("awaiting_order_id"):
         if not re.fullmatch(r"[a-zA-Z0-9-]{4,20}", user_input.strip()):

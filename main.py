@@ -12,12 +12,13 @@ def start_assistant():
 
     while True:
         user_input = input("\nYou:").strip()
-
-        if user_input.lower() in ["bye", "exit", "quit", "goodbye"]:
+        normalized_input = " ".join(user_input.lower().split())
+        
+        if normalized_input in ["bye", "exit", "quit", "goodbye"]:
             print("Assistant: Goodbye! Have a great day.")
             break
 
-        elif user_input.lower() == "calculate":
+        elif normalized_input == "calculate":
             try:
                 num1 = float(input("Enter the first number: "))
                 operator = input("Enter the operator(+,-,*,/): ")

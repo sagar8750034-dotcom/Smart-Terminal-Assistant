@@ -66,6 +66,19 @@ class TestAssistant(unittest.TestCase):
         self.assertIn("enter your order id", first_response.lower())
         self.assertIn("ORD12345", second_response)
 
+    def test_product_faq(self):
+        response = get_response("Tell me about your products")
+        self.assertIn("product information", response.lower())
+
+    def test_exit_commands(self):
+        for command in ["bye", "exit", "quit", "goodbye"]:
+            with self.subTest(command=command):
+                response = get_response(command)
+                self.assertIn("Goodbye", response)
+
+    def test_whitespace_normalization(self):
+        response = get_response("  business   hours  ")
+        self.assertIn("Monday to Saturday", response)
 
         # Calculator tests
 
