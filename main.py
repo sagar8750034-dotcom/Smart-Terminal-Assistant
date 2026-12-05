@@ -30,7 +30,7 @@ def start_assistant():
             except ValueError as error:
                 print(f"Assistant: Error - {error}")
 
-        elif user_input.lower() == "save note":
+        elif normalized_input == "save note":
             note = input("Enter your note: ").strip()
 
             if note:
@@ -38,7 +38,7 @@ def start_assistant():
             else:
                 print("Assistant: Note cannot be empty.")
 
-        elif user_input.lower() in ["view note", "view notes"]:
+        elif normalized_input in ["view note", "view notes"]:
             notes = get_notes()
 
             if notes:
